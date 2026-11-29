@@ -40,7 +40,7 @@ Completing an active task gives:
 
 Every `100 XP` advances the player by one level. XP progress resets after a level-up.
 
-Undoing a completed task changes the task back to active, but **does not remove XP already earned**. This prevents repeatedly completing and undoing tasks from manipulating the progression system and keeps earned XP meaningful.
+Undoing a completed task changes the task back to active without removing previously earned XP. In the current implementation, completing a restored task awards XP again. Progression is local and is not an anti-cheat system.
 
 ### Streaks
 
@@ -211,9 +211,6 @@ EmojiTasks targets modern browsers with support for:
 
 EmojiTasks is being developed as a practical frontend project with an emphasis on clean JavaScript, state management, browser APIs, safe DOM manipulation, responsive UI and useful product features.
 
-## 👨‍💻 Author
+## Project resources
 
-**ORDBOY**
-
-- GitHub: https://github.com/Ordboybro
-- Repository: https://github.com/Ordboybro/EmojiTasks
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [MIT License](LICENSE)
