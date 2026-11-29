@@ -99,6 +99,7 @@ function normalizeTask(task) {
         priority,
         dueDate,
         completed: Boolean(task.completed),
+        rewarded: Boolean(task.rewarded || task.completed),
         createdAt: Number.isFinite(Number(task.createdAt)) ? Number(task.createdAt) : Date.now(),
         completedAt: Number.isFinite(Number(task.completedAt)) ? Number(task.completedAt) : null
     };
@@ -437,6 +438,7 @@ function addTask() {
         priority: taskPriority.value,
         dueDate: taskDueDate.value,
         completed: false,
+        rewarded: false,
         createdAt: Date.now(),
         completedAt: null
     });
@@ -456,11 +458,16 @@ function toggleTask(id) {
     if (!task.completed) {
         task.completed = true;
         task.completedAt = Date.now();
-        state.xp += XP_REWARD;
-        state.lifetimeXp += XP_REWARD;
-        state.lifetimeCompleted += 1;
-        updateStreak();
-        showToast("🎉 Task completed · +10 XP");
+        if (!task.rewarded) {
+            task.rewarded = true;
+            state.xp += XP_REWARD;
+            state.lifetimeXp += XP_REWARD;
+            state.lifetimeCompleted += 1;
+            updateStreak();
+            showToast("🎉 Task completed · +10 XP");
+        } else {
+            showToast("✅ Task completed");
+        }
     } else {
         task.completed = false;
         task.completedAt = null;
