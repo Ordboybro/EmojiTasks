@@ -40,11 +40,11 @@ Completing an active task gives:
 
 Every `100 XP` advances the player by one level. XP progress resets after a level-up.
 
-Undoing a completed task changes the task back to active without removing previously earned XP. In the current implementation, completing a restored task awards XP again. Progression is local and is not an anti-cheat system.
+Undoing a completed task does not remove previously earned XP. Each task earns XP, lifetime completion credit and daily progression only once, including after reload. Existing completed tasks are treated as already rewarded; older active tasks have no historical reward marker, so their earlier completion history cannot be reconstructed. Progression remains local and is not an anti-cheat system.
 
 ### Streaks
 
-The streak counts days on which you complete at least one task:
+The streak counts days on which you complete at least one not-yet-rewarded task:
 
 - Complete a task today → start/continue the streak.
 - Complete more tasks today → the streak does not increase again.
@@ -179,6 +179,7 @@ https://ordboybro.github.io/EmojiTasks/
 Every push and pull request to `main` runs lightweight checks covering:
 
 - JavaScript syntax
+- Task reward persistence and duplicate-reward regression tests
 - local HTML asset references
 - safe DOM rendering (`textContent`, not `innerHTML`)
 - local-storage integration markers
